@@ -96,8 +96,20 @@ fn run() -> Result<(), String> {
         cli.as_deref(),
     ) {
         Backend::Jar(jar) => {
+            use std::io::Read;
             if !jar.is_file() {
                 return Err(format!("compiler JAR missing: {}", jar.display()));
+            }
+            let mut signature = [0; 4];
+            if std::fs::File::open(&jar)
+                .and_then(|mut file| file.read_exact(&mut signature))
+                .is_err()
+                || signature != *b"PK\x03\x04"
+            {
+                return Err(format!(
+                    "compiler JAR lacks a ZIP local file header: {}",
+                    jar.display()
+                ));
             }
             let java =
                 locate(OsStr::new("java"), paths.as_deref()).ok_or("java missing from PATH")?;
