@@ -25,3 +25,7 @@ Run the Rust tests with `cargo test --locked`.
 ## Future work
 
 The probe checks the JAR starts with a ZIP local file header and locates files without launching them. Version and runtime compatibility checks and integration into the unified Atto CLI are future work.
+
+## CLI layout
+
+The sole package lives at `cli/Cargo.toml` with entry point `cli/src/main.rs`. The root virtual workspace preserves root `cargo run --locked`, `cargo test --locked`, binary names and the existing lockfile. Existing integration tests remain in `tests/` and are explicitly registered. Metadata does not authorize release or MCP registration.

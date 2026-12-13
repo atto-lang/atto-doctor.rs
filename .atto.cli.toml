@@ -1,0 +1,15 @@
+schema_version = "1"
+
+[package]
+name = "atto-doctor"
+version = "0.1.0"
+kind = "cli"
+description = "Inspect configured compiler availability"
+license = "UNLICENSED"
+
+[package.repository]
+vcs = "git"
+url = "https://github.com/atto-lang/atto-doctor.rs"
+
+[cli]
+name = "atto-doctor"
